@@ -1,0 +1,48 @@
+{
+  "name": "shadow-browser",
+  "version": "1.0.1",
+  "description": "A private desktop browser built with Electron",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --config electron-builder.config.js --dir",
+    "dist": "electron-builder --config electron-builder.config.js --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.shadow.browser",
+    "productName": "Shadow Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/shadow.ico",
+      "artifactName": "Shadow-Browser-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Shadow Browser",
+      "installerIcon": "assets/shadow.ico",
+      "uninstallerIcon": "assets/shadow.ico",
+      "installerHeaderIcon": "assets/shadow.ico",
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

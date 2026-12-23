@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="toolbar">
+        <button class="icon-button" id="back" title="Wstecz" aria-label="Wstecz">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="icon-button" id="forward" title="Dalej" aria-label="Dalej">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="icon-button" id="reload" title="Odśwież" aria-label="Odśwież">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.34 5.66M20 4v7h-7"/></svg>
+        </button>
+
+        <form class="address-wrap" id="address-form">
+          <span class="shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <input id="address" type="text" autocomplete="off" aria-label="Adres strony" />
+        </form>
+
+        <button class="icon-button bookmark" id="bookmark" title="Dodaj zakładkę" aria-label="Dodaj zakładkę">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+        </button>
+        <button class="icon-button" id="mail-button" title="Shadow Mail" aria-label="Shadow Mail">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+        </button>
+        <button class="icon-button" id="owner-button" title="Strefa właściciela" aria-label="Strefa właściciela">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+        </button>
+        <button class="icon-button" id="menu" title="Menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </header>
+
+      <div class="menu-dimmer" id="menu-dimmer" aria-hidden="true"></div>
+      <div class="browser-menu-strip" id="browser-menu-strip" aria-hidden="true" role="menu">
+        <header class="browser-menu-header">
+          <div class="browser-menu-brand"><span class="settings-brand-mark">S</span><span>Shadow</span></div>
+          <button id="browser-menu-close" aria-label="Zamknij menu">×</button>
+        </header>
+        <div class="browser-menu-scroll">
+          <div class="menu-quick-actions">
+            <button class="menu-quick-action" data-menu-action="new-tab"><span class="menu-quick-icon">▱</span><span>Nowa karta</span></button>
+            <button class="menu-quick-action" data-menu-action="new-window"><span class="menu-quick-icon">▣</span><span>Nowe okno</span></button>
+            <button class="menu-quick-action" data-menu-action="incognito"><span class="menu-quick-icon">◉</span><span>Incognito</span></button>
+          </div>
+
+          <h2 class="browser-menu-section-title">Twoja przeglądarka Shadow</h2>
+          <button class="menu-account" data-menu-action="account">
+            <span class="menu-account-avatar" id="menu-account-avatar">S</span>
+            <span class="menu-account-copy"><strong id="menu-account-name">Konto lokalne</strong><small id="menu-account-status">Zarządzaj profilem Shadow</small></span>
+            <span class="menu-account-arrow">›</span>
+          </button>
+          <div class="menu-list-group">
+            <button class="browser-menu-item" data-menu-action="passwords"><span class="browser-menu-icon">⚿</span><span>Hasła i autouzupełnianie</span><span class="menu-item-arrow">›</span></button>
+            <button class="browser-menu-item" data-menu-action="history"><span class="browser-menu-icon">◷</span><span>Historia</span><span class="menu-item-arrow">›</span></button>
+            <button class="browser-menu-item" data-menu-action="downloads"><span class="browser-menu-icon">↓</span><span>Pobrane pliki</span><span class="menu-item-shortcut">Ctrl+J</span></button>
+            <button class="browser-menu-item" data-menu-action="bookmarks"><span class="browser-menu-icon">☆</span><span>Zakładki i listy</span><span class="menu-item-arrow">›</span></button>
+            <button class="browser-menu-item" data-menu-action="extensions"><span class="browser-menu-icon">◇</span><span>Rozszerzenia</span><span class="menu-item-arrow">›</span></button>
+            <button class="browser-menu-item" data-menu-action="clear-data"><span class="browser-menu-icon">▤</span><span>Usuń dane przeglądania</span><span class="menu-item-shortcut">Ctrl+Shift+Del</span></button>
+          </div>
+
+          <h2 class="browser-menu-section-title">Narzędzia i działania</h2>
+          <div class="menu-zoom-row">
+            <span class="browser-menu-icon">⌕</span>
+            <span>Rozmiar tekstu</span>
+            <button id="menu-zoom-out" aria-label="Zmniejsz">−</button>
+            <strong id="menu-zoom-value">100%</strong>
+            <button id="menu-zoom-in" aria-label="Powiększ">+</button>
+            <button id="menu-fullscreen" aria-label="Pełny ekran">⛶</button>
+          </div>
+          <div class="menu-list-group menu-tools">
+            <button class="browser-menu-item" data-menu-action="print"><span class="browser-menu-icon">▧</span><span>Drukuj</span><span class="menu-item-shortcut">Ctrl+P</span></button>
+            <button class="browser-menu-item" data-menu-action="find"><span class="browser-menu-icon">⌕</span><span>Znajdź na stronie</span><span class="menu-item-shortcut">Ctrl+F</span></button>
+            <button class="browser-menu-item" data-menu-action="copy-link"><span class="browser-menu-icon">↗</span><span>Kopiuj link do strony</span></button>
+            <button class="browser-menu-item" data-menu-action="owner"><span class="browser-menu-icon">✦</span><span>Strefa właściciela</span><span class="menu-item-arrow">›</span></button>
+          </div>
+        </div>
+        <footer class="browser-menu-footer">
+          <button data-menu-action="quit"><span>⇥</span> Zakończ</button>
+          <button data-menu-action="settings"><span>⚙</span> Ustawienia</button>
+        </footer>
+      </div>
+
+      <div class="settings-overlay" id="settings-overlay" aria-hidden="true">
+        <section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <aside class="settings-sidebar">
+            <div class="settings-brand">
+              <div class="settings-brand-mark">S</div>
+              <span>Shadow</span>
+            </div>
+            <nav class="settings-nav">
+              <button class="active" data-settings-page="account">
+                <span>◎</span> Konto
+              </button>
+              <button data-settings-page="general">
+                <span>⚙</span> Ustawienia
+              </button>
+              <button data-settings-page="appearance">
+                <span>◐</span> Wygląd
+              </button>
+              <button data-settings-page="privacy">
+                <span>🔒</span> Prywatność
+              </button>
+              <button data-settings-page="accessibility">
+                <span>◉</span> Dostępność
+              </button>
+              <button data-settings-page="system">
+                <span>⌁</span> System
+              </button>
+              <button data-settings-page="extensions">
+                <span>◆</span> Rozszerzenia
+              </button>
+              <button data-settings-page="owner">
+                <span>✦</span> Strefa właściciela
+              </button>
+            </nav>
+          </aside>
+          <main class="settings-main">
+            <header class="settings-header">
+              <h1 id="settings-title">Konto</h1>
+              <button class="settings-close" id="settings-close" aria-label="Zamknij ustawienia">×</button>
+            </header>
+            <div class="settings-content" id="settings-content"></div>
+          </main>
+        </section>
+      </div>
+
+      <aside class="side-panel" id="side-panel" aria-hidden="true">
+        <header class="side-panel-header">
+          <h2>Twoje miejsce</h2>
+          <button class="side-panel-close" id="side-panel-close" aria-label="Zamknij panel">×</button>
+        </header>
+        <nav class="side-panel-tabs">
+          <button class="active" data-side-page="bookmarks">Zakładki</button>
+          <button data-side-page="history">Historia</button>
+        </nav>
+        <div class="side-panel-content" id="side-panel-content"></div>
+      </aside>
+
+      <div class="mail-panel" id="mail-panel" aria-hidden="true">
+        <aside class="mail-sidebar">
+          <button class="mail-compose" id="mail-compose">Nowa wiadomość</button>
+          <nav class="mail-nav">
+            <button class="active" data-mail-folder="inbox">Odebrane</button>
+            <button data-mail-folder="sent">Wysłane</button>
+          </nav>
+          <div class="mail-address" id="mail-address">Brak lokalnego adresu</div>
+        </aside>
+        <section class="mail-main">
+          <header class="mail-header">
+            <h2 id="mail-title">Odebrane</h2>
+            <button class="mail-close" id="mail-close" aria-label="Zamknij pocztę">×</button>
+          </header>
+          <div class="mail-content" id="mail-content"></div>
+        </section>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Karty">
+        <button class="tab active" data-tab="0">
+          <span class="tab-icon">S</span>
+          <span class="tab-title">Nowa karta</span>
+          <span class="close-tab" aria-label="Zamknij kartę">×</span>
+        </button>
+        <button class="new-tab" id="new-tab" title="Nowa karta" aria-label="Nowa karta">+</button>
+      </nav>
+
+      <section class="browser-view" id="browser-view">
+        <div class="start-page">
+          <div class="brand">
+            <div class="brand-mark">
+              <span></span>
+            </div>
+            <h1>Shadow</h1>
+          </div>
+          <form class="search" id="search-form">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+            <input id="search" type="text" placeholder="Szukaj w sieci lub wpisz adres" autocomplete="off" />
+          </form>
+          <div class="shortcuts" id="shortcuts">
+            <button class="shortcut" data-url="https://www.google.com">
+              <span class="site-icon google">G</span><span>Google</span>
+            </button>
+            <button class="shortcut" data-url="https://www.youtube.com">
+              <span class="site-icon youtube">▶</span><span>YouTube</span>
+            </button>
+            <button class="shortcut" data-url="https://github.com">
+              <span class="site-icon github">GH</span><span>GitHub</span>
+            </button>
+            <button class="shortcut" data-url="https://www.reddit.com">
+              <span class="site-icon reddit">R</span><span>Reddit</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button class="theme-edit-button" id="theme-edit-button" title="Zmień tło strony" aria-label="Zmień tło strony">
+        <svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+      </button>
+      <button class="update-button" id="update-button" title="Co nowego" aria-label="Co nowego" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/><path d="M12 7v5l3 2"/><path d="M18 3v6h-6"/></svg>
+        <span class="update-dot" id="update-dot"></span>
+      </button>
+      <aside class="update-popover" id="update-popover" aria-hidden="true" hidden>
+        <header class="update-popover-head">
+          <div>
+            <strong>Co nowego</strong>
+            <small id="update-popover-date"></small>
+          </div>
+          <button id="update-popover-close" aria-label="Zamknij aktualizację">×</button>
+        </header>
+        <div class="update-popover-content" id="update-popover-content"></div>
+      </aside>
+
+      <div class="theme-editor" id="theme-editor" aria-hidden="true">
+        <header class="theme-editor-header">
+          <div>
+            <strong>Wygląd strony</strong>
+            <small>Dodaj własne zdjęcie w tle</small>
+          </div>
+          <button id="theme-editor-close" aria-label="Zamknij">×</button>
+        </header>
+        <div class="theme-editor-content">
+          <label class="theme-upload" id="theme-upload-label">
+            <input id="theme-upload" type="file" accept="image/png,image/jpeg,image/webp" />
+            <span class="theme-upload-icon">＋</span>
+            <strong>Wybierz zdjęcie</strong>
+            <small>PNG, JPG lub WebP</small>
+          </label>
+          <label class="theme-option">
+            <span>
+              <strong>Rozmycie</strong>
+              <small id="theme-blur-value">0 px</small>
+            </span>
+            <input id="theme-blur" type="range" min="0" max="20" value="0" />
+          </label>
+          <label class="theme-option">
+            <span>
+              <strong>Przyciemnienie</strong>
+              <small id="theme-darkness-value">20%</small>
+            </span>
+            <input id="theme-darkness" type="range" min="0" max="70" value="20" />
+          </label>
+          <button class="theme-reset" id="theme-reset">Przywróć domyślne tło</button>
+        </div>
+      </div>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

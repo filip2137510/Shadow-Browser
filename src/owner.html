@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strefa właściciela</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; overflow-x: hidden; font-family: "Segoe UI", Inter, system-ui, sans-serif; background: #0d0d12; color: #f4f4f7; }
+      .background { position: fixed; inset: 0; background: radial-gradient(circle at 20% 10%, rgba(153, 126, 255, .18), transparent 28%), radial-gradient(circle at 80% 80%, rgba(105, 76, 194, .12), transparent 30%), #0d0d12; }
+      .shell { position: relative; max-width: 980px; margin: 0 auto; padding: 48px 28px 80px; }
+      .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, #b7a2ff, #674bc7); font-weight: 800; }
+      .brand h1 { margin: 0; font-size: 25px; }
+      .status { border: 1px solid #353541; border-radius: 999px; padding: 8px 12px; color: #aaaab4; font-size: 12px; background: rgba(24, 24, 31, .85); }
+      .lock, .panel { border: 1px solid #353541; border-radius: 18px; background: rgba(24, 24, 31, .94); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+      .lock { max-width: 430px; margin: 70px auto 0; padding: 28px; text-align: center; }
+      .lock-icon { width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(145deg, #b7a2ff, #674bc7); font-size: 28px; }
+      .lock h2 { margin: 0 0 7px; }
+      .lock p { margin: 0 0 18px; color: #9999a5; font-size: 13px; }
+      .lock-form { display: grid; gap: 9px; }
+      input { width: 100%; height: 44px; border: 1px solid #393943; border-radius: 9px; outline: 0; background: #23232b; color: #fff; padding: 0 12px; }
+      input:focus { border-color: #7562ac; }
+      button { height: 42px; border: 0; border-radius: 9px; cursor: pointer; }
+      .primary { background: #886fe0; color: #fff; font-weight: 700; }
+      .error { min-height: 18px; color: #ff9e9e; font-size: 12px; }
+      .panel { padding: 22px; }
+      .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+      .panel-head h2 { margin: 0; }
+      .pending-count { color: #aaaab4; font-size: 12px; }
+      .proposal { border: 1px solid #34343f; border-radius: 12px; background: #1d1d25; padding: 16px; margin-bottom: 10px; }
+      .proposal.pending { border-left: 3px solid #886fe0; }
+      .proposal.approved { border-left: 3px solid #63c795; }
+      .proposal.rejected { border-left: 3px solid #e36e7a; opacity: .72; }
+      .proposal-head { display: flex; justify-content: space-between; gap: 12px; }
+      .proposal-title { font-weight: 700; }
+      .proposal-status { color: #aaaab4; font-size: 11px; }
+      .proposal p { margin: 8px 0 14px; color: #c7c7ce; line-height: 1.55; white-space: pre-wrap; }
+      .actions { display: flex; gap: 8px; }
+      .actions button { padding: 0 14px; }
+      .approve { background: #886fe0; color: #fff; }
+      .reject { background: #30303a; color: #dddde4; }
+      .release-composer { display: grid; gap: 9px; border: 1px solid #34343f; border-radius: 12px; background: #1d1d25; padding: 16px; margin-bottom: 14px; }
+      .release-composer-head { display: flex; justify-content: space-between; align-items: center; }
+      .release-composer-head strong { font-size: 14px; }
+      .release-help { margin: 0; color: #aaaab4; font-size: 12px; line-height: 1.5; }
+      .release-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      textarea { width: 100%; min-height: 72px; resize: vertical; border: 1px solid #393943; border-radius: 9px; outline: 0; background: #23232b; color: #fff; padding: 10px 12px; font-family: inherit; }
+      textarea:focus { border-color: #7562ac; }
+      .release-composer button { height: 40px; padding: 0 16px; justify-self: end; }
+      .changelog-bar { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(720px, calc(100vw - 28px)); max-height: 150px; overflow-y: auto; border: 1px solid #3a3a46; border-radius: 14px; background: rgba(24,24,31,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); padding: 12px 14px; }
+      .changelog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+      .changelog-head strong { font-size: 12px; }
+      .changelog-head span { color: #9999a5; font-size: 11px; }
+      .changelog-entry { display: grid; grid-template-columns: 110px 1fr; gap: 10px; border-top: 1px solid #303039; padding-top: 7px; margin-top: 7px; color: #c7c7ce; font-size: 12px; }
+      .changelog-entry time { color: #9999a5; }
+      @media (max-width: 650px) { .release-grid { grid-template-columns: 1fr; } .changelog-entry { grid-template-columns: 1fr; gap: 3px; } }
+      .empty { padding: 60px 20px; text-align: center; color: #777782; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="background"></div>
+    <main class="shell">
+      <header class="top">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <h1>Strefa właściciela</h1>
+        </div>
+        <div class="status">Tylko na tym urządzeniu</div>
+      </header>
+
+      <section class="lock" id="lock">
+        <div class="lock-icon">✦</div>
+        <h2 id="lock-title">Utwórz PIN</h2>
+        <p id="lock-description">Zabezpiecz swoją prywatną stronę aktualizacji.</p>
+        <form class="lock-form" id="lock-form">
+          <input id="pin" type="password" inputmode="numeric" minlength="4" maxlength="12" placeholder="PIN" required />
+          <input id="pin-repeat" type="password" inputmode="numeric" minlength="4" maxlength="12" placeholder="Powtórz PIN" />
+          <div class="error" id="lock-error"></div>
+          <button class="primary" type="submit" id="lock-submit">Zabezpiecz stronę</button>
+        </form>
+      </section>
+
+      <section class="panel" id="panel" hidden>
+        <div class="panel-head">
+          <h2>Aktualizacje i zadania</h2>
+          <span class="pending-count" id="pending-count">0 oczekujących</span>
+        </div>
+        <form class="release-composer" id="release-composer">
+          <div class="release-composer-head">
+            <strong>Nowa propozycja aktualizacji</strong>
+            <span class="proposal-status">Dodano / zmieniono / naprawiono</span>
+          </div>
+          <p class="release-help">Po zatwierdzeniu opis pojawi się w „Co nowego”. Wydania programu są osobne: GitHub Actions tworzy publiczny draft z plikami aktualizacji, który trzeba opublikować w GitHub Releases.</p>
+          <input id="release-title" type="text" maxlength="100" placeholder="Nazwa aktualizacji" required />
+          <div class="release-grid">
+            <textarea id="release-added" placeholder="Co dodano"></textarea>
+            <textarea id="release-changed" placeholder="Co zmieniono"></textarea>
+          </div>
+          <textarea id="release-fixed" placeholder="Co naprawiono"></textarea>
+          <button class="primary" type="submit">Wyślij do zatwierdzenia</button>
+        </form>
+        <div id="proposal-list"></div>
+      </section>
+      <aside class="changelog-bar" id="changelog-bar" aria-label="Ostatnie zmiany">
+        <div class="changelog-head">
+          <strong>Ostatnie zmiany</strong>
+          <span id="changelog-meta">Brak wpisów</span>
+        </div>
+        <div id="changelog-list"></div>
+      </aside>
+    </main>
+
+    <script src="./owner.js"></script>
+  </body>
+</html>
